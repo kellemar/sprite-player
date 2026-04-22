@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sprite Sheet Player</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Arcade Animation Lab</p>
+          <h1>Sprite Sheet Player</h1>
+          <p class="hero-copy">
+            Drop in a sheet, tune the grid, and scrub through frames or play it
+            back in real time.
+          </p>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat">
+            <span class="stat-label">Sheet</span>
+            <strong id="sheetMeta">1448 x 1086 px</strong>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Frame</span>
+            <strong id="frameMeta">362 x 362 px</strong>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Playback</span>
+            <strong id="playbackMeta">12 frames at 10 FPS</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <div class="stage-panel panel">
+          <div class="panel-header">
+            <div>
+              <p class="panel-kicker">Preview</p>
+              <h2>Player Stage</h2>
+            </div>
+            <div class="transport">
+              <button id="playPauseButton" class="primary-button">Pause</button>
+              <button id="stepBackButton" class="ghost-button" aria-label="Previous frame">
+                ◀
+              </button>
+              <button id="stepForwardButton" class="ghost-button" aria-label="Next frame">
+                ▶
+              </button>
+            </div>
+          </div>
+
+          <div class="stage-wrap">
+            <canvas id="stageCanvas" width="362" height="362"></canvas>
+          </div>
+
+          <div class="timeline">
+            <label for="frameSlider">Frame</label>
+            <input id="frameSlider" type="range" min="0" max="11" value="0" />
+            <div class="timeline-meta">
+              <span id="frameCounter">Frame 1 / 12</span>
+              <span id="modeMeta">Looping</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="controls-panel panel">
+          <div class="panel-header">
+            <div>
+              <p class="panel-kicker">Controls</p>
+              <h2>Sheet Setup</h2>
+            </div>
+          </div>
+
+          <label id="dropZone" class="drop-zone" for="fileInput">
+            <input id="fileInput" type="file" accept="image/*" />
+            <strong>Drop a sprite sheet here</strong>
+            <span>or click to browse for a PNG, JPG, or WebP sheet</span>
+          </label>
+
+          <div class="control-grid">
+            <label class="control">
+              <span>Columns</span>
+              <input id="columnsInput" type="number" min="1" value="4" />
+            </label>
+
+            <label class="control">
+              <span>Rows</span>
+              <input id="rowsInput" type="number" min="1" value="3" />
+            </label>
+
+            <label class="control">
+              <span>FPS</span>
+              <input id="fpsInput" type="number" min="1" max="60" value="10" />
+            </label>
+
+            <label class="control">
+              <span>Scale</span>
+              <input id="scaleInput" type="range" min="1" max="6" step="0.5" value="1.5" />
+            </label>
+
+            <label class="control">
+              <span>Start frame</span>
+              <input id="startFrameInput" type="number" min="1" value="1" />
+            </label>
+
+            <label class="control">
+              <span>End frame</span>
+              <input id="endFrameInput" type="number" min="1" value="12" />
+            </label>
+
+            <label class="toggle">
+              <input id="loopInput" type="checkbox" checked />
+              <span>Loop playback</span>
+            </label>
+          </div>
+
+          <div class="export-card">
+            <div>
+              <p class="panel-kicker">Export</p>
+              <h3>Animated GIF</h3>
+            </div>
+            <p class="export-copy">
+              Export the current frame range using the active FPS and loop settings.
+            </p>
+            <button id="exportGifButton" class="primary-button export-button">
+              Export GIF
+            </button>
+            <p id="exportStatus" class="export-status" aria-live="polite">
+              Ready to export.
+            </p>
+          </div>
+        </aside>
+      </section>
+
+      <section class="sheet-panel panel">
+        <div class="panel-header">
+          <div>
+            <p class="panel-kicker">Inspector</p>
+            <h2>Sprite Sheet Map</h2>
+          </div>
+        </div>
+
+        <div class="sheet-preview">
+          <img
+            id="sheetImage"
+            src="assets/reference-spritesheet.png"
+            alt="Reference sprite sheet"
+          />
+          <div id="gridOverlay" class="grid-overlay" aria-hidden="true"></div>
+          <div id="activeFrameBox" class="active-frame-box" aria-hidden="true"></div>
+        </div>
+      </section>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gif.js/0.2.0/gif.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
